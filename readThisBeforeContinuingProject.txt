@@ -1,0 +1,23 @@
+January 3, 2025
+
+I've got pretty much everything up and running.  The Servos work great and 
+I have copied that portion of the code over into the Master Dymo_Laber_Maker file.
+I haven't tested the new stepper motor controllers.  I was using the StepperControl file to do those tests and figure out what 360 degrees is.
+I need to get the steppers working and finish the hardware, then just copy that portion of the code over to the Dymo_label_Maker master file.
+I'll need to splice that in everywhere it says 
+	Serial.print("Spin  ");
+  	Serial.print(-angles[arraylength-1]);
+   	Serial.println(" degrees.");
+
+April 29, 2025
+
+I got the A4988StepperTest working.  I have the mircrostep settings set to LHL, which is quarter stepping.  Currently 2509 steps corresponds to a full revolution, but it seems inconsistent.  For example, a few minutes earlier 2505 was a full revolution.  Can set to HHH for a maximum of 1/16 steps.  Also, under Tools, Processor use ATMega328P (Old Bootloader) in order to communicate with board.  
+Will get to updating the master file.  Also, I had the blue wires of the steppers towards the buck-converter.  This spun the motor shafts counter-clockwise, which turned the dymo clockwise. dirPin was set to HIGH.
+
+April 30, 2025
+
+I believe the number of steps to complete a full revolution slightly increases over time, because the gasket is being slowly compressed over time.  Perhaps may need to add a "Calibrate?" Function into the program.  It spins the wheel by XXXX steps, and asks if it spun more or less than a full revolution.  Or it asks if the character moved to the left or right. It then compensates until you say it is stationary.
+
+April 30, 2025
+
+I've updated Dymo_Label_Maker program to include the Stepper moves.  The program works great, but the spinners are still slipping on the stepper motors.  It is a tough balance between too tight, stalling the motors, and too loose, slipping on the dymo selector wheel.  There are several options from here.  I can make the floors out of aluminum to prevent them from warping.  I can make the 3d printed spinners out of aluminum to prevent deflection.  I can choose a more durable/harder gasket material.  I can cast my own gaskets.  Or i can scrap the spinner idea and go to a hand-like gripping motion.  Serve closes, stepper spins.  I really don't want to do this.
